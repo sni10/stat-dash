@@ -1,0 +1,22 @@
+# stat-dash. Not a Caddyfile of its own: the gallery's Caddy (/srv/artai, ports 80/443) imports it from
+# /etc/caddy/sites/stat-dash/ (bind mount of /srv/stat-dash/caddy). deploy.sh renders this template there, replacing
+# __SITE_HOST__ with SITE_HOST from the server's .env, so the server address stays out of this public repo.
+# Upstream on the shared network "edge": stat-dash-web (gunicorn).
+__SITE_HOST__ {
+	encode zstd gzip
+
+	# a personal dashboard: keep it out of search engines
+	header X-Robots-Tag "noindex, nofollow"
+
+	# The admin is open over HTTPS, closed to robots and scripted clients like the gallery's secure.artai.win
+	@robots header_regexp User-Agent (?i)(bot|crawl|spider|slurp|archiver|scrap|fetch|preview|curl|wget|python|httpclient|okhttp|go-http|java/|libwww|headless|^$)
+	@no_agent not header User-Agent *
+	route {
+		respond /robots.txt "User-agent: *
+Disallow: /
+" 200
+		respond @robots 403
+		respond @no_agent 403
+		reverse_proxy stat-dash-web:8000
+	}
+}
