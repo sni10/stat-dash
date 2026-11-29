@@ -16,9 +16,9 @@
 
 Housing prices in Ukraine at a glance: 22 cities, sale and rent, updated every week.
 
-**Demo:** [https://185-25-117-74.sslip.io](https://185-25-117-74.sslip.io) (sign-in required)
+**Demo:** [https://stat.185-233-44-60.sslip.io](https://stat.185-233-44-60.sslip.io) (sign-in required)
 
-Login: `superme`, password: `superme`.
+Login: `demo`, password: `demo`.
 
 ## What you can see
 
